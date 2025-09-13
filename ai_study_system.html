@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyAI - Intelligent Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .stats-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ee5a52, #ff6b6b);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .upload-area {
+            border: 3px dashed #4ecdc4;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(45deg, rgba(78, 205, 196, 0.1), rgba(68, 160, 141, 0.1));
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: #44a08d;
+            background: linear-gradient(45deg, rgba(78, 205, 196, 0.2), rgba(68, 160, 141, 0.2));
+        }
+
+        .upload-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .file-list {
+            margin: 20px 0;
+        }
+
+        .file-item {
+            background: linear-gradient(45deg, #ffd93d, #ff8008);
+            color: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-card {
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 25px;
+            height: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border-radius: 25px;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-container {
+            background: linear-gradient(45deg, #a8caba, #5d4e75);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .question {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .answer-option {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .answer-option:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(10px);
+        }
+
+        .recommendations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .recommendation-card {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            color: #333;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .chart-container {
+            height: 300px;
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+            border-radius: 15px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transform: translateX(400px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .recommendations {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-circle" style="width: 80px; height: 80px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-circle" style="width: 60px; height: 60px; top: 20%; right: 15%; animation-delay: 2s;"></div>
+        <div class="floating-circle" style="width: 100px; height: 100px; bottom: 20%; left: 20%; animation-delay: 4s;"></div>
+        <div class="floating-circle" style="width: 40px; height: 40px; bottom: 30%; right: 10%; animation-delay: 1s;"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>📚 StudyAI Platform</h1>
+            <p>Intelligent Document Processing & Personalized Learning Analytics</p>
+        </div>
+
+        <div class="dashboard">
+            <div class="sidebar">
+                <h3 style="margin-bottom: 20px; color: #333;">Navigation</h3>
+                <ul class="nav-menu">
+                    <li class="nav-item active" onclick="showSection('upload')">📁 Document Upload</li>
+                    <li class="nav-item" onclick="showSection('assessments')">📝 Auto Assessments</li>
+                    <li class="nav-item" onclick="showSection('analytics')">📊 Progress Analytics</li>
+                    <li class="nav-item" onclick="showSection('recommendations')">🤖 AI Recommendations</li>
+                    <li class="nav-item" onclick="showSection('study-sessions')">🎯 Study Sessions</li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+                <!-- Document Upload Section -->
+                <div id="upload" class="content-section active">
+                    <h2 style="color: #333; margin-bottom: 20px;">📁 Document Processing Center</h2>
+                    <div class="upload-area">
+                        <h3>Drop your study materials here</h3>
+                        <p>Supported formats: PDF, DOCX, TXT, MD</p>
+                        <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt,.md" style="display: none;">
+                        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">Choose Files</button>
+                        <button class="upload-btn" onclick="processFiles()">🔄 Process Documents</button>
+                    </div>
+                    <div class="file-list" id="fileList"></div>
+                    <div style="margin-top: 20px;">
+                        <h3>Processing Status:</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="processingProgress" style="width: 0%"></div>
+                        </div>
+                        <p id="processingStatus">Ready to process documents</p>
+                    </div>
+                </div>
+
+                <!-- Assessments Section -->
+                <div id="assessments" class="content-section">
+                    <h2 style="color: #333; margin-bottom: 20px;">📝 AI-Generated Assessments</h2>
+                    <div style="margin-bottom: 20px;">
+                        <button class="btn" onclick="generateQuiz()">Generate New Quiz</button>
+                        <button class="btn" onclick="generateFlashcards()">Create Flashcards</button>
+                        <button class="btn" onclick="generatePracticeTest()">Practice Test</button>
+                    </div>
+                    <div class="quiz-container" id="quizContainer" style="display: none;">
+                        <h3>Sample Assessment</h3>
+                        <div class="question">What is the primary function of mitochondria in cells?</div>
+                        <div class="answer-option" onclick="selectAnswer(this, false)">A) Protein synthesis</div>
+                        <div class="answer-option" onclick="selectAnswer(this, false)">B) DNA replication</div>
+                        <div class="answer-option" onclick="selectAnswer(this, true)">C) Energy production</div>
+                        <div class="answer-option" onclick="selectAnswer(this, false)">D) Cell division</div>
+                        <button class="btn" style="margin-top: 20px;" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+
+                <!-- Analytics Section -->
+                <div id="analytics" class="content-section">
+                    <h2 style="color: #333; margin-bottom: 20px;">📊 Learning Analytics Dashboard</h2>
+                    <div class="chart-container">
+                        <div style="text-align: center;">
+                            <h3>Study Performance Trends</h3>
+                            <div style="margin-top: 20px;">
+                                <div style="display: inline-block; margin: 0 20px;">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(45deg, #ff6b6b, #ee5a52); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">85%</div>
+                                    <p style="margin-top: 10px;">Average Score</p>
+                                </div>
+                                <div style="display: inline-block; margin: 0 20px;">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(45deg, #4ecdc4, #44a08d); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">12</div>
+                                    <p style="margin-top: 10px;">Hours Studied</p>
+                                </div>
+                                <div style="display: inline-block; margin: 0 20px;">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(45deg, #ffd93d, #ff8008); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">95%</div>
+                                    <p style="margin-top: 10px;">Completion Rate</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <h3>Subject Performance</h3>
+                        <div style="margin: 15px 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>Mathematics</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 92%; background: linear-gradient(45deg, #4ecdc4, #44a08d);"></div>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>Biology</span>
+                                <span>78%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 78%; background: linear-gradient(45deg, #ff9a9e, #fecfef);"></div>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>Physics</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%; background: linear-gradient(45deg, #ffd93d, #ff8008);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations Section -->
+                <div id="recommendations" class="content-section">
+                    <h2 style="color: #333; margin-bottom: 20px;">🤖 AI Study Recommendations</h2>
+                    <div class="recommendations">
+                        <div class="recommendation-card">
+                            <h3>📈 Focus Areas</h3>
+                            <p>Based on your recent performance, we recommend spending more time on:</p>
+                            <ul style="margin: 15px 0; padding-left: 20px;">
+                                <li>Cellular respiration processes</li>
+                                <li>Organic chemistry reactions</li>
+                                <li>Statistical analysis methods</li>
+                            </ul>
+                            <button class="btn">Start Focused Study</button>
+                        </div>
+                        <div class="recommendation-card">
+                            <h3>⏰ Optimal Study Time</h3>
+                            <p>Your peak learning hours are between 9 AM - 11 AM and 3 PM - 5 PM based on performance data.</p>
+                            <button class="btn">Schedule Session</button>
+                        </div>
+                        <div class="recommendation-card">
+                            <h3>🎯 Learning Strategy</h3>
+                            <p>Visual learner detected! Try using mind maps, diagrams, and color-coded notes for better retention.</p>
+                            <button class="btn">Generate Visual Aids</button>
+                        </div>
+                        <div class="recommendation-card">
+                            <h3>📚 Resource Suggestions</h3>
+                            <p>Additional materials that align with your learning style:</p>
+                            <ul style="margin: 15px 0; padding-left: 20px;">
+                                <li>Interactive simulations</li>
+                                <li>Video explanations</li>
+                                <li>Practice problem sets</li>
+                            </ul>
+                            <button class="btn">Access Resources</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Sessions Section -->
+                <div id="study-sessions" class="content-section">
+                    <h2 style="color: #333; margin-bottom: 20px;">🎯 Active Study Sessions</h2>
+                    <div style="background: linear-gradient(45deg, #a8edea, #fed6e3); padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+                        <h3>Current Session: Biology - Cell Structure</h3>
+                        <p>Duration: 45 minutes | Progress: 68% complete</p>
+                        <div class="progress-bar" style="margin: 15px 0;">
+                            <div class="progress-fill" style="width: 68%; background: linear-gradient(45deg, #4ecdc4, #44a08d);"></div>
+                        </div>
+                        <button class="btn">Continue Session</button>
+                        <button class="btn">Take Break</button>
+                        <button class="btn">End Session</button>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                        <div style="background: linear-gradient(45deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 15px;">
+                            <h4>🧬 Biology Review</h4>
+                            <p>Next: Protein synthesis</p>
+                            <p style="font-size: 0.9rem; opacity: 0.8;">Est. 30 minutes</p>
+                        </div>
+                        <div style="background: linear-gradient(45deg, #ff9a9e, #fecfef); color: #333; padding: 20px; border-radius: 15px;">
+                            <h4>📐 Mathematics Practice</h4>
+                            <p>Calculus derivatives</p>
+                            <p style="font-size: 0.9rem; opacity: 0.8;">Est. 25 minutes</p>
+                        </div>
+                        <div style="background: linear-gradient(45deg, #ffd93d, #ff8008); color: white; padding: 20px; border-radius: 15px;">
+                            <h4>⚛️ Chemistry Lab</h4>
+                            <p>Organic reactions</p>
+                            <p style="font-size: 0.9rem; opacity: 0.8;">Est. 40 minutes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-panel">
+                <h3 style="margin-bottom: 20px; color: #333;">Quick Stats</h3>
+                <div class="stat-card">
+                    <div class="stat-number" id="documentsProcessed">24</div>
+                    <div class="stat-label">Documents Processed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="quizzesCompleted">156</div>
+                    <div class="stat-label">Quizzes Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="studyStreak">12</div>
+                    <div class="stat-label">Day Study Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="averageScore">87%</div>
+                    <div class="stat-label">Average Score</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        let currentSection = 'upload';
+        let uploadedFiles = [];
+        let currentQuestionIndex = 0;
+        let quizScore = 0;
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+
+            // Add active class to clicked nav item
+            event.target.classList.add('active');
+
+            currentSection = sectionName;
+        }
+
+        function showNotification(message, duration = 3000) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, duration);
+        }
+
+        // File upload functionality
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            files.forEach(file => {
+                if (!uploadedFiles.find(f => f.name === file.name)) {
+                    uploadedFiles.push(file);
+                }
+            });
+            updateFileList();
+            showNotification(`Added ${files.length} file(s) to processing queue`);
+        });
+
+        function updateFileList() {
+            const fileList = document.getElementById('fileList');
+            fileList.innerHTML = '<h3>Uploaded Files:</h3>';
+            
+            uploadedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <span>📄 ${file.name} (${(file.size / 1024).toFixed(1)} KB)</span>
+                    <button class="btn" onclick="removeFile(${index})" style="background: #ff6b6b; color: white;">Remove</button>
+                `;
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        function removeFile(index) {
+            uploadedFiles.splice(index, 1);
+            updateFileList();
+            showNotification('File removed');
+        }
+
+        function processFiles() {
+            if (uploadedFiles.length === 0) {
+                showNotification('Please upload files first!');
+                return;
+            }
+
+            const progressBar = document.getElementById('processingProgress');
+            const statusText = document.getElementById('processingStatus');
+            let progress = 0;
+
+            statusText.textContent = 'Processing documents...';
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    statusText.textContent = 'Processing complete! Documents analyzed and indexed.';
+                    showNotification('🎉 Documents processed successfully!');
+                    updateStats();
+                }
+                progressBar.style.width = progress + '%';
+            }, 200);
+        }
+
+        function updateStats() {
+            document.getElementById('documentsProcessed').textContent = 
+                parseInt(document.getElementById('documentsProcessed').textContent) + uploadedFiles.length;
+        }
+
+        function generateQuiz() {
+            document.getElementById('quizContainer').style.display = 'block';
+            showNotification('Quiz generated from your documents!');
+        }
+
+        function generateFlashcards() {
+            showNotification('Flashcards created! Check your study materials.');
+        }
+
+        function generatePracticeTest() {
+            showNotification('Practice test ready! 20 questions generated.');
+        }
+
+        function selectAnswer(element, isCorrect) {
+            // Remove previous selections
+            document.querySelectorAll('.answer-option').forEach(option => {
+                option.style.background = 'rgba(255, 255, 255, 0.2)';
+            });
+            
+            // Highlight selected answer
+            element.style.background = isCorrect ? 'rgba(0, 255, 0, 0.3)' : 'rgba(255, 0, 0, 0.3)';
+            
+            if (isCorrect) {
+                quizScore++;
+                showNotification('Correct! 🎉');
+            } else {
+                showNotification('Try again! 🤔');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            showNotification('Next question loaded!');
+            // In a real implementation, this would load the next question
+        }
+
+        // Simulate real-time updates
+        setInterval(() => {
+            // Update study streak randomly
+            if (Math.random() < 0.1) {
+                const streakElement = document.getElementById('studyStreak');
+                let currentStreak = parseInt(streakElement.textContent);
+                if (Math.random() < 0.7) {
+                    streakElement.textContent = currentStreak + 1;
+                }
+            }
+        }, 10000);
+
+        // Initialize with welcome message
+        setTimeout(() => {
+            showNotification('Welcome to StudyAI! Upload your documents to get started. 🚀');
+        }, 1000);
+
+        // Simulate background processing
+        setInterval(() => {
+            if (Math.random() < 0.05) {
+                const messages = [
+                    '🧠 AI analyzing your learning patterns...',
+                    '📊 Updating progress analytics...',
+                    '🎯 New study recommendations available!',
+                    '✨ Performance insights updated!',
+                    '🔄 Processing new study materials...'
+                ];
+                showNotification(messages[Math.floor(Math.random() * messages.length)]);
+            }
+        }, 15000);
+    </script>
+</body>
+</html>
